@@ -1,0 +1,271 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  color: #38bdf8;
+  font-size: 2rem;
+}
+
+header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.painel {
+  background-color: #1e293b;
+  padding: 25px 30px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  width: 100%;
+  max-width: 450px;
+}
+
+.painel h2 {
+  margin-bottom: 10px;
+  color: #e2e8f0;
+}
+
+.painel p {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.campo {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #fff;
+  font-size: 1rem;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #22c55e;
+  color: #052e16;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #16a34a;
+}
+
+.oculto {
+  display: none;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  padding: 10px 20px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #334155;
+  border-bottom: none;
+  font-size: 1.1rem;
+}
+
+.placar-p1 { color: #f87171; }
+.placar-p2 { color: #facc15; }
+.tempo { color: #38bdf8; font-size: 1.25rem; }
+
+canvas {
+  background-color: #020617;
+  border: 1px solid #334155;
+  border-radius: 0 0 8px 8px;
+  display: block;
+}
+
+.btn-mini {
+  width: auto;
+  padding: 5px 10px;
+  margin-top: 0;
+  font-size: 0.85rem;
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+.btn-mini:hover {
+  background-color: #475569;
+}
+
+.destaque-vencedor {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #22c55e;
+  margin-bottom: 15px;
+}
+
+.resumo-box {
+  background-color: #0f172a;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.mensagem-social {
+  background-color: #0c4a6e;
+  border-left: 4px solid #38bdf8;
+  padding: 12px;
+  border-radius: 4px;
+  color: #e0f2fe;
+}
+
+.divisor {
+  border: none;
+  border-top: 1px solid #334155;
+  margin: 15px 0;
+}
+
+.erro-msg {
+  color: #f87171;
+  font-size: 0.8rem;
+  min-height: 16px;
+  display: block;
+}
+
+.campo input.invalido {
+  border-color: #ef4444;
+  background-color: #1f1218;
+}
+
+.campo input.valido {
+  border-color: #22c55e;
+}
+
+.campo select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.subtitulo-form {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.p1-cor { color: #f87171; }
+.p2-cor { color: #facc15; }
+
+.abas-auth {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.aba {
+  flex: 1;
+  margin-top: 0;
+  background-color: #0f172a;
+  color: #94a3b8;
+  border: 1px solid #334155;
+}
+
+.aba.ativa {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+}
+
+.sucesso-msg {
+  color: #22c55e;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
+}
+
+.btn-secundario {
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+.btn-secundario:hover {
+  background-color: #475569;
+}
+
+.ranking-container {
+  margin: 18px 0;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.ranking-container h3 {
+  font-size: 1rem;
+  color: #38bdf8;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.tabela-ranking {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabela-ranking th,
+.tabela-ranking td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+}
+
+.tabela-ranking th {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.tabela-ranking tr.piloto-atual {
+  background-color: rgba(56, 189, 248, 0.14);
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.tabela-ranking td:last-child,
+.tabela-ranking th:last-child {
+  text-align: right;
+  color: #facc15;
+  font-weight: bold;
+}

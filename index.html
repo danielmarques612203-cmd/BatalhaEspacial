@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operação Órbita Limpa - Projeto de Extensão</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Operação Órbita Limpa</h1>
+    <p>Educação Ambiental &amp; Sustentabilidade Espacial</p>
+  </header>
+
+  <main>
+    <!-- Tela 1: Autenticação (Login / Cadastro / Ranking Geral) -->
+    <section id="tela-inicio" class="painel">
+      <div class="abas-auth">
+        <button type="button" id="aba-login" class="aba ativa">Entrar (Login)</button>
+        <button type="button" id="aba-cadastro" class="aba">Criar Conta</button>
+        <button type="button" id="aba-ranking" class="aba">Ranking Geral</button>
+      </div>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form id="form-login" novalidate>
+        <h2>Login de Piloto</h2>
+        <p>Entre com sua conta cadastrada para iniciar a missão de 60s.</p>
+
+        <div class="campo">
+          <label for="modo-jogo-login">Modo de Jogo:</label>
+          <select id="modo-jogo-login">
+            <option value="1" selected>1 Jogador (Solo - Nave Vermelha)</option>
+            <option value="2">2 Jogadores (Competitivo Local)</option>
+          </select>
+        </div>
+
+        <hr class="divisor">
+        <h3 class="subtitulo-form p1-cor">Piloto 1 — Nave Vermelha</h3>
+
+        <div class="campo">
+          <label for="login-identificador-p1">Usuário ou E-mail:</label>
+          <input type="text" id="login-identificador-p1" placeholder="Digite seu usuário ou e-mail">
+          <small class="erro-msg" id="erro-login-p1"></small>
+        </div>
+
+        <div class="campo">
+          <label for="login-senha-p1">Senha:</label>
+          <input type="password" id="login-senha-p1" placeholder="Digite sua senha">
+          <small class="erro-msg" id="erro-login-senha-p1"></small>
+        </div>
+
+        <!-- Login Piloto 2 (aparece se selecionar 2 Jogadores) -->
+        <div id="bloco-login-p2" class="oculto">
+          <hr class="divisor">
+          <h3 class="subtitulo-form p2-cor">Piloto 2 — Nave Amarela</h3>
+
+          <div class="campo">
+            <label for="login-identificador-p2">Usuário ou E-mail (Piloto 2):</label>
+            <input type="text" id="login-identificador-p2" placeholder="Usuário ou e-mail do Piloto 2">
+            <small class="erro-msg" id="erro-login-p2"></small>
+          </div>
+
+          <div class="campo">
+            <label for="login-senha-p2">Senha (Piloto 2):</label>
+            <input type="password" id="login-senha-p2" placeholder="Senha do Piloto 2">
+            <small class="erro-msg" id="erro-login-senha-p2"></small>
+          </div>
+        </div>
+
+        <button type="submit">Entrar e Iniciar Missão</button>
+      </form>
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <form id="form-cadastro" class="oculto" novalidate>
+        <h2>Novo Cadastro de Piloto</h2>
+        <p>Salve seu perfil no banco de dados para jogar e registrar recordes.</p>
+
+        <div class="campo">
+          <label for="cad-usuario">Nome de Usuário:</label>
+          <input type="text" id="cad-usuario" placeholder="Ex: piloto_daniel">
+          <small class="erro-msg" id="erro-cad-usuario"></small>
+        </div>
+
+        <div class="campo">
+          <label for="cad-email">E-mail:</label>
+          <input type="email" id="cad-email" placeholder="Ex: aluno@unisuam.edu.br">
+          <small class="erro-msg" id="erro-cad-email"></small>
+        </div>
+
+        <div class="campo">
+          <label for="cad-senha">Senha (mín. 6 caracteres e 1 número):</label>
+          <input type="password" id="cad-senha" placeholder="Crie uma senha">
+          <small class="erro-msg" id="erro-cad-senha"></small>
+        </div>
+
+        <div class="campo">
+          <label for="cad-confirma">Confirmar Senha:</label>
+          <input type="password" id="cad-confirma" placeholder="Repita a senha">
+          <small class="erro-msg" id="erro-cad-confirma"></small>
+        </div>
+
+        <small class="sucesso-msg" id="msg-cad-sucesso"></small>
+
+        <button type="submit">Salvar Cadastro no Banco</button>
+      </form>
+
+      <!-- PAINEL DE RANKING GERAL NA TELA INICIAL -->
+      <div id="painel-ranking-inicio" class="oculto">
+        <h2>Ranking Geral de Pilotos</h2>
+        <p>Maiores pontuações registradas no banco de dados orbital.</p>
+
+        <div class="ranking-container">
+          <table class="tabela-ranking">
+            <thead>
+              <tr>
+                <th>Posição</th>
+                <th>Piloto</th>
+                <th>Maior Pontuação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-ranking-inicio"></tbody>
+          </table>
+        </div>
+
+        <button type="button" id="btn-voltar-login-ranking" class="btn-secundario">Voltar para o Login</button>
+      </div>
+    </section>
+
+    <!-- Tela 2: Área do Jogo -->
+    <section id="tela-jogo" class="oculto">
+      <div id="hud">
+        <span class="placar-p1"><strong id="label-p1">Jogador 1</strong>: <span id="pontos-p1">0</span></span>
+        <span class="tempo">Tempo: <strong id="cronometro">60</strong>s</span>
+        <span id="hud-p2" class="placar-p2"><strong id="label-p2">Jogador 2</strong>: <span id="pontos-p2">0</span></span>
+        <button type="button" id="btn-som" class="btn-mini">Som: ON</button>
+      </div>
+
+      <canvas id="gameCanvas" width="800" height="500"></canvas>
+    </section>
+
+    <!-- Tela 3: Finalização, Resultado e Ranking Geral -->
+    <section id="tela-fim" class="painel oculto">
+      <h2>Missão Concluída!</h2>
+      <p id="texto-vencedor" class="destaque-vencedor"></p>
+
+      <div id="resumo-placar" class="resumo-box"></div>
+
+      <div class="ranking-container">
+        <h3>Ranking Geral de Pilotos (Melhores Recordes)</h3>
+        <table class="tabela-ranking">
+          <thead>
+            <tr>
+              <th>Posição</th>
+              <th>Piloto</th>
+              <th>Maior Pontuação</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-ranking"></tbody>
+        </table>
+      </div>
+
+      <p class="mensagem-social">
+        <strong>Consciência Orbital:</strong> Existem milhares de toneladas de lixo espacial em órbita da Terra. Manter o espaço limpo protege satélites de comunicação, previsão do tempo e navegação!
+      </p>
+
+      <button type="button" id="btn-jogar-novamente">Jogar Novamente (Mesmos Pilotos)</button>
+      <button type="button" id="btn-trocar-conta" class="btn-secundario">Trocar Conta / Sair</button>
+    </section>
+    
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
